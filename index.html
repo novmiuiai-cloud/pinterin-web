@@ -929,6 +929,129 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+  
+    /* === Compact Layout v2.1: Pengumuman dekat APK & Ringkasan Mapel === */
+    .play-protect-note {
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 13px;
+      background: #F0F9FF;
+      border: 1.5px dashed #38BDF8;
+      color: #0C4A6E;
+      font-size: 0.80rem;
+      line-height: 1.4;
+      text-align: left;
+    }
+    .hero-card .announce-card {
+      margin-top: 12px;
+      margin-bottom: 0;
+      text-align: left;
+      box-shadow: none;
+    }
+    .subjects-hint {
+      margin: -4px 0 12px;
+      font-size: 0.82rem;
+      color: #475569;
+    }
+    .active-subject-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (min-width: 460px) {
+      .active-subject-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .compact-subject-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #F0FDF4;
+      border: 2px solid #4ADE80;
+    }
+    .compact-subject-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .compact-subject-body {
+      min-width: 0;
+      flex: 1;
+    }
+    .compact-subject-name {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 0.94rem;
+      color: #0F172A;
+      line-height: 1.2;
+    }
+    .compact-subject-meta {
+      margin-top: 2px;
+      font-size: 0.76rem;
+      color: #166534;
+      font-weight: 700;
+    }
+    .more-subjects-details {
+      margin-top: 8px;
+      border-top: 1.5px dashed #BAE6FD;
+      padding-top: 10px;
+    }
+    .more-subjects-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: #F0F9FF;
+      border: 1.5px solid #BAE6FD;
+      color: #0369A1;
+      font-size: 0.83rem;
+      font-weight: 700;
+      user-select: none;
+    }
+    .more-subjects-summary::-webkit-details-marker { display: none; }
+    .more-subjects-body {
+      margin-top: 12px;
+    }
+    .compact-maint-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: #FFFBEB;
+      border: 1.5px solid #FDE68A;
+      font-size: 0.84rem;
+    }
+    .compact-maint-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .compact-maint-tag {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #B45309;
+      background: #FEF3C7;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body>
@@ -1001,10 +1124,12 @@
           <span class="hero-meta-tag" id="apkUpdatedTag">🗓️ Update: -</span>
         </div>
       </div>
-    </section>
+    
+      <div class="play-protect-note">
+        🛡️ <b>Info Pasang:</b> Aplikasi 100% aman. Jika muncul peringatan Play Protect, ketuk <b>Detail selengkapnya</b> &rarr; <b>Tetap instal</b>.
+      </div>
 
-    <!-- Official Announcement Card (Solid Sunny Yellow) -->
-    <section id="announceCard" class="announce-card">
+      <section id="announceCard" class="announce-card">
       <div class="announce-head">
         <div class="announce-title-wrap">
           <div class="announce-badge">📢</div>
@@ -1014,24 +1139,38 @@
       </div>
       <p id="announceText" class="announce-body">Memuat pengumuman terbaru...</p>
     </section>
+    </section>
 
     <!-- Grade & Subject Status Card (Solid White & Sky Blue) -->
     <section class="subjects-card">
       <div class="section-header">
-        <h2>📚 Status Kelas &amp; Mapel</h2>
+        <h2>📚 Mapel Aktif di Aplikasi</h2>
         <span id="totalSoalBadge" class="live-badge">Memuat...</span>
       </div>
+      <p class="subjects-hint">Soal hanya bisa dimainkan lewat aplikasi Android Pinterin SD. Unduh APK di atas ya!</p>
 
-      <div id="gradeTabs" class="grade-tabs" role="tablist" aria-label="Pilih Kelas SD"></div>
-
-      <div id="gradeSummaryBar" class="grade-summary-bar">
-        <span id="gradeSummaryTitle">Kelas 6 SD</span>
-        <span id="gradeSummaryCount">Memuat data...</span>
+      <div id="activeQuickList" class="active-subject-grid">
+        <div class="loading-state">Memuat daftar mapel aktif...</div>
       </div>
 
-      <div id="subjectList" class="subject-list">
-        <div class="loading-state">Sedang mengambil daftar mata pelajaran...</div>
-      </div>
+      <details class="more-subjects-details">
+        <summary class="more-subjects-summary">
+          <span>📋 Lihat semua kelas &amp; mapel lainnya</span>
+          <span>▾</span>
+        </summary>
+        <div class="more-subjects-body">
+          <div id="gradeTabs" class="grade-tabs" role="tablist" aria-label="Pilih Kelas SD"></div>
+
+          <div id="gradeSummaryBar" class="grade-summary-bar">
+            <span id="gradeSummaryTitle">Kelas 6 SD</span>
+            <span id="gradeSummaryCount">Memuat data...</span>
+          </div>
+
+          <div id="subjectList" class="subject-list">
+            <div class="loading-state">Sedang mengambil daftar mata pelajaran...</div>
+          </div>
+        </div>
+      </details>
     </section>
 
     <!-- Footer (Clean Public Footer) -->
@@ -1342,6 +1481,30 @@
       }
 
       function renderSubjectList() {
+        const elQuick = document.getElementById('activeQuickList');
+        const allReady = allSubjects.filter(s => Number(s.active_levels) > 0);
+        if (elQuick) {
+          if (allReady.length === 0) {
+            elQuick.innerHTML = `<div class="loading-state">Belum ada mapel aktif saat ini.</div>`;
+          } else {
+            elQuick.innerHTML = allReady.map(s => {
+              const activeLv = Number(s.active_levels || 0);
+              const totalQ = Number(s.total_questions || 0);
+              const emoji = getSubjectEmoji(s.icon_name, s.name);
+              const bg = safeColor(s.color_hex);
+              return `
+                <div class="compact-subject-pill">
+                  <div class="compact-subject-icon" style="background:${bg};">${emoji}</div>
+                  <div class="compact-subject-body">
+                    <div class="compact-subject-name">${escapeHtml(s.name)} <span style="font-size:0.74rem;color:#15803D;">(Kelas ${Number(s.grade_id)})</span></div>
+                    <div class="compact-subject-meta">✅ ${activeLv} Level • ${totalQ} Soal</div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+          }
+        }
+
         const list = allSubjects.filter(s => Number(s.grade_id) === selectedGrade);
         const readySubjects = list.filter(s => Number(s.active_levels) > 0);
         const totalGradeQuestions = readySubjects.reduce((acc, s) => acc + Number(s.total_questions || 0), 0);
@@ -1354,7 +1517,7 @@
             <div class="coming-soon-box">
               <div class="coming-soon-emoji">🚀</div>
               <h3>Materi Kelas ${selectedGrade} SD Segera Hadir!</h3>
-              <p>Saat ini tim sedang menyusun bank soal terbaik untuk Kelas ${selectedGrade}. Sementara itu, kamu sudah bisa mencoba latihan soal di <b>Kelas 6</b>.</p>
+              <p>Sementara ini latihan soal sudah bisa dimainkan di <b>Kelas 6</b> melalui aplikasi Pinterin SD.</p>
             </div>
           `;
           return;
@@ -1369,28 +1532,29 @@
           const emoji = getSubjectEmoji(s.icon_name, s.name);
           const bg = safeColor(s.color_hex);
 
-          return `
-            <article class="subject-item ${isReady ? 'is-ready' : 'is-maint'}">
-              <div class="subject-icon-box" style="background:${bg};">${emoji}</div>
-              <div class="subject-info">
-                <div class="subject-top-row">
-                  <h3 class="subject-name">${escapeHtml(s.name)}</h3>
-                  <span class="status-pill ${isReady ? 'ready' : 'maint'}">
-                    ${isReady ? '✅ Aktif' : '🛠️ Pemeliharaan'}
-                  </span>
-                </div>
-                <p class="subject-desc">${escapeHtml(s.short_desc || (isReady ? 'Siap dipelajari di aplikasi.' : 'Sedang pembaruan soal.'))}</p>
-                <div class="subject-stats">
-                  ${isReady
-                    ? `<span class="stat-chip">🎯 ${activeLv} Level Aktif</span><span class="stat-chip">📝 ${totalQ} Soal</span>`
-                    : `<span class="stat-chip">⏳ Menunggu Pembukaan</span>`
-                  }
+          if (isReady) {
+            return `
+              <div class="compact-subject-pill">
+                <div class="compact-subject-icon" style="background:${bg};">${emoji}</div>
+                <div class="compact-subject-body">
+                  <div class="compact-subject-name">${escapeHtml(s.name)}</div>
+                  <div class="compact-subject-meta">✅ Aktif • ${activeLv} Level • ${totalQ} Soal</div>
                 </div>
               </div>
-            </article>
+            `;
+          }
+          return `
+            <div class="compact-maint-row">
+              <div class="compact-maint-left">
+                <span>${emoji}</span>
+                <span>${escapeHtml(s.name)}</span>
+              </div>
+              <span class="compact-maint-tag">⏳ Segera Hadir</span>
+            </div>
           `;
         }).join('');
       }
+
 
       async function loadData() {
         if (!window.PINTERIN_CONFIG || !window.supabase) {
