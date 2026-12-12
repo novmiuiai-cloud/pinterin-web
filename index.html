@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pinterin SD — Belajar Seru Kelas 1–6</title>
+  <meta name="description" content="Halaman resmi unduh APK Pinterin SD, papan pengumuman, dan status mata pelajaran Kelas 1 sampai 6 SD." />
+  <meta name="theme-color" content="#FF8A3D" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-fallback-top: #FFF8E7;
+      --bg-fallback-bottom: #E8F6E8;
+      --ink-dark: #2B2118;
+      --ink-muted: #665544;
+      --card-radius: 26px;
+      --btn-radius: 18px;
+      --shadow-card: 0 10px 24px rgba(64, 42, 18, 0.14);
+      --shadow-soft: 0 6px 14px rgba(64, 42, 18, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--ink-dark);
+      background-color: var(--bg-fallback-top);
+      line-height: 1.45;
+    }
+
+    /* Static fixed background layer (works reliably on iOS Safari & Android) */
+    .bg-scene {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: var(--bg-fallback-top);
+      background-image:
+        linear-gradient(180deg, #FFF9EB 0%, #FFF3D6 45%, #E7F5DC 100%);
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+
+    .bg-scene img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+
+    .bg-soft-veil {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 250, 238, 0.22) 0%,
+        rgba(255, 249, 234, 0.34) 55%,
+        rgba(255, 250, 238, 0.18) 100%
+      );
+      pointer-events: none;
+    }
+
+    .page-wrap {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header Pill - Solid Warm White */
+    .top-bar {
+      background: #FFFFFF;
+      border: 3px solid #FFD485;
+      border-radius: 24px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: #FFF2C6;
+      border: 2.5px solid #FFB732;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 2px;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 1.25rem;
+      line-height: 1.1;
+      color: #D9480F;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-text p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #7A5C3E;
+    }
+
+    .admin-pill {
+      text-decoration: none;
+      background: #F1F5F9;
+      color: #475569;
+      border: 2px solid #CBD5E1;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .admin-pill:active {
+      transform: scale(0.96);
+    }
+
+    /* Global Maintenance Alert - Solid Coral */
+    .maintenance-banner {
+      display: none;
+      background: #FEE2E2;
+      border: 3px solid #EF4444;
+      border-radius: 22px;
+      padding: 14px 16px;
+      color: #991B1B;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .maintenance-banner.show {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .maintenance-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #EF4444;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .maintenance-banner h2 {
+      margin: 0 0 3px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      color: #991B1B;
+    }
+
+    .maintenance-banner p {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* Hero Card - Solid Cheerful Peach-Cream */
+    .hero-card {
+      background: #FFF5E1;
+      border: 3.5px solid #FFBD4A;
+      border-radius: var(--card-radius);
+      padding: 18px 18px 20px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .mascot-stage {
+      width: 196px;
+      height: 186px;
+      margin: -4px auto 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .mascot-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 12px rgba(92, 54, 14, 0.16));
+    }
+
+    .version-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFE29A;
+      border: 2px solid #F59E0B;
+      color: #7C2D12;
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .version-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16A34A;
+    }
+
+    .hero-title {
+      margin: 0 0 6px;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 1.5rem;
+      line-height: 1.2;
+      color: #2B2118;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #6B533B;
+      max-width: 420px;
+    }
+
+    .release-box {
+      width: 100%;
+      background: #FFFFFF;
+      border: 2.5px solid #FAD38C;
+      border-radius: 18px;
+      padding: 12px 14px;
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .release-box-label {
+      font-size: 0.74rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #D97706;
+      margin-bottom: 4px;
+    }
+
+    .release-box-text {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #3F3226;
+      white-space: pre-line;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn-download {
+      width: 100%;
+      border: none;
+      border-radius: var(--btn-radius);
+      background: #22C55E;
+      color: #FFFFFF;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 6px 0 #15803D, 0 10px 18px rgba(21, 128, 61, 0.25);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .btn-download:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #15803D;
+    }
+
+    .btn-download.disabled-style {
+      background: #F59E0B;
+      box-shadow: 0 6px 0 #B45309, 0 10px 18px rgba(180, 83, 9, 0.22);
+    }
+
+    .btn-guide {
+      width: 100%;
+      border: 2.5px solid #38BDF8;
+      border-radius: var(--btn-radius);
+      background: #E0F2FE;
+      color: #0369A1;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 900;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #7DD3FC;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .btn-guide:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #7DD3FC;
+    }
+
+    .hero-meta-row {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #7A5C3E;
+    }
+
+    .hero-meta-tag {
+      background: #FFEDC2;
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    /* Announcement Card - Solid Cheerful Sunny Yellow */
+    .announce-card {
+      background: #FEF08A;
+      border: 3.5px solid #F59E0B;
+      border-radius: var(--card-radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .announce-card.hidden {
+      display: none;
+    }
+
+    .announce-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .announce-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .announce-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: #F59E0B;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .announce-card h2 {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 1.1rem;
+      color: #78350F;
+    }
+
+    .announce-date {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #92400E;
+      background: #FDE047;
+      border-radius: 999px;
+      padding: 3px 9px;
+      white-space: nowrap;
+    }
+
+    .announce-body {
+      margin: 0;
+      background: #FFFBEB;
+      border: 2px solid #FCD34D;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #451A03;
+      white-space: pre-line;
+    }
+
+    /* Subjects Section - Solid Cheerful Sky-Mint Card */
+    .subjects-card {
+      background: #FFFFFF;
+      border: 3.5px solid #38BDF8;
+      border-radius: var(--card-radius);
+      padding: 18px 16px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 1.16rem;
+      color: #0C4A6E;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-badge {
+      background: #DCFCE7;
+      color: #166534;
+      border: 2px solid #86EFAC;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    /* Grade Selector Tabs (Kelas 1 - 6) */
+    .grade-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 460px) {
+      .grade-tabs {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .grade-tab {
+      border: 2.5px solid #BAE6FD;
+      background: #F0F9FF;
+      color: #0369A1;
+      border-radius: 14px;
+      padding: 9px 6px;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .grade-tab .tab-sub {
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 900;
+      opacity: 0.85;
+    }
+
+    .grade-tab.active {
+      background: #0284C7;
+      border-color: #0369A1;
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #075985;
+    }
+
+    .grade-tab:active {
+      transform: scale(0.96);
+    }
+
+    .grade-summary-bar {
+      background: #E0F2FE;
+      border: 2px solid #7DD3FC;
+      border-radius: 15px;
+      padding: 10px 13px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #0C4A6E;
+    }
+
+    .subject-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .subject-item {
+      border-radius: 18px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 2.5px solid #E2E8F0;
+      background: #F8FAFC;
+    }
+
+    .subject-item.is-ready {
+      background: #F0FDF4;
+      border-color: #4ADE80;
+    }
+
+    .subject-item.is-maint {
+      background: #FFFBEB;
+      border-color: #FCD34D;
+    }
+
+    .subject-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.14);
+    }
+
+    .subject-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .subject-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+      flex-wrap: wrap;
+    }
+
+    .subject-name {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 1.02rem;
+      color: #1E293B;
+    }
+
+    .status-pill {
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .status-pill.ready {
+      background: #16A34A;
+      color: #FFFFFF;
+    }
+
+    .status-pill.maint {
+      background: #F59E0B;
+      color: #FFFFFF;
+    }
+
+    .subject-desc {
+      margin: 0 0 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #526071;
+    }
+
+    .subject-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stat-chip {
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    .subject-item.is-ready .stat-chip {
+      border-color: #86EFAC;
+      color: #166534;
+    }
+
+    .coming-soon-box {
+      background: #FFF7ED;
+      border: 3px dashed #FB923C;
+      border-radius: 20px;
+      padding: 24px 16px;
+      text-align: center;
+    }
+
+    .coming-soon-emoji {
+      font-size: 2.3rem;
+      margin-bottom: 6px;
+    }
+
+    .coming-soon-box h3 {
+      margin: 0 0 6px;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 1.12rem;
+      color: #9A3412;
+    }
+
+    .coming-soon-box p {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #7C2D12;
+    }
+
+    .loading-state, .error-state {
+      text-align: center;
+      padding: 22px 14px;
+      font-weight: 800;
+      color: #64748B;
+      background: #F8FAFC;
+      border-radius: 16px;
+      border: 2px solid #E2E8F0;
+    }
+
+    .btn-retry {
+      margin-top: 10px;
+      border: none;
+      background: #0284C7;
+      color: #FFFFFF;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    /* Footer Pill - Solid */
+    .footer-card {
+      background: #FFFFFF;
+      border: 2.5px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 13px 16px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #64748B;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .footer-admin-link {
+      color: #475569;
+      text-decoration: none;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      border: 1.5px solid #CBD5E1;
+    }
+
+    /* Modal Dialog - Solid Cheerful */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.62);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border: 3.5px solid #38BDF8;
+      border-radius: 26px;
+      padding: 20px 18px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 1.18rem;
+      color: #0C4A6E;
+    }
+
+    .modal-close {
+      border: 2px solid #CBD5E1;
+      background: #F1F5F9;
+      color: #334155;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .guide-steps {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guide-step {
+      background: #F0F9FF;
+      border: 2px solid #BAE6FD;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: #0284C7;
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .guide-step strong {
+      display: block;
+      color: #0C4A6E;
+      font-size: 0.92rem;
+      margin-bottom: 2px;
+    }
+
+    .guide-step span {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .modal-tip {
+      margin-top: 12px;
+      background: #FEF9C3;
+      border: 2px solid #FACC15;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #713F12;
+    }
+
+    /* Toast Notice */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      background: #1E293B;
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 16px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Fixed Static Background Illustration -->
+  <div class="bg-scene" aria-hidden="true">
+    <img id="bgSceneImg" src="bg-sd.jpg" alt="" />
+  </div>
+  <div class="bg-soft-veil" aria-hidden="true"></div>
+
+  <main class="page-wrap">
+    <!-- Top Brand Header -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-avatar">
+          <img id="brandLogoImg" src="mascot-sd.png" alt="Maskot Pinterin SD" />
+        </div>
+        <div class="brand-text">
+          <h1>Pinterin SD</h1>
+          <p>Belajar Seru Kelas 1–6</p>
+        </div>
+      </div>
+      <a class="admin-pill" href="admin.html" title="Masuk Panel Admin">
+        🔒 Admin
+      </a>
+    </header>
+
+    <!-- Global Maintenance Alert (shown only if active) -->
+    <section id="maintenanceBanner" class="maintenance-banner" role="alert">
+      <div class="maintenance-icon">🛠️</div>
+      <div>
+        <h2>Sedang Pemeliharaan Sistem</h2>
+        <p id="maintenanceText">Aplikasi sedang diperbarui sebentar. Coba lagi nanti ya!</p>
+      </div>
+    </section>
+
+    <!-- Hero & Download APK Card (Solid Cheerful Peach-Cream) -->
+    <section class="hero-card">
+      <div class="hero-top">
+        <div class="mascot-stage">
+          <img id="heroMascotImg" src="mascot-sd.png" alt="Anak SD Pinterin" />
+        </div>
+
+        <div class="version-chip">
+          <span class="version-dot"></span>
+          <span id="versionBadgeText">Memuat versi terbaru...</span>
+        </div>
+
+        <h2 class="hero-title">Belajar Jadi Seru, Kumpulkan Bintang!</h2>
+        <p class="hero-subtitle">
+          Aplikasi latihan soal SD gratis dengan pembahasan lengkap. Unduh versi resmi terbaru langsung di HP Android kamu.
+        </p>
+
+        <div class="release-box">
+          <div class="release-box-label">✨ Apa yang Baru</div>
+          <p id="releaseNotesText" class="release-box-text">Memuat catatan pembaruan...</p>
+        </div>
+
+        <div class="hero-actions">
+          <button id="downloadBtn" type="button" class="btn-download">
+            <span>⬇️</span>
+            <span id="downloadBtnLabel">Unduh APK Terbaru</span>
+          </button>
+          <button id="openGuideBtn" type="button" class="btn-guide">
+            <span>📖</span>
+            <span>Panduan Cara Pasang APK (Untuk Orang Tua)</span>
+          </button>
+        </div>
+
+        <div class="hero-meta-row">
+          <span class="hero-meta-tag" id="apkSizeTag">📦 Ukuran: -</span>
+          <span class="hero-meta-tag" id="apkUpdatedTag">🗓️ Update: -</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Announcement Card (Solid Sunny Yellow) -->
+    <section id="announceCard" class="announce-card">
+      <div class="announce-head">
+        <div class="announce-title-wrap">
+          <div class="announce-badge">📢</div>
+          <h2>Papan Pengumuman Resmi</h2>
+        </div>
+        <span id="announceDate" class="announce-date">Terbaru</span>
+      </div>
+      <p id="announceText" class="announce-body">Memuat pengumuman terbaru...</p>
+    </section>
+
+    <!-- Grade & Subject Status Card (Solid White & Sky Blue) -->
+    <section class="subjects-card">
+      <div class="section-header">
+        <h2>📚 Status Kelas &amp; Mapel</h2>
+        <span id="totalSoalBadge" class="live-badge">Memuat...</span>
+      </div>
+
+      <div id="gradeTabs" class="grade-tabs" role="tablist" aria-label="Pilih Kelas SD"></div>
+
+      <div id="gradeSummaryBar" class="grade-summary-bar">
+        <span id="gradeSummaryTitle">Kelas 6 SD</span>
+        <span id="gradeSummaryCount">Memuat data...</span>
+      </div>
+
+      <div id="subjectList" class="subject-list">
+        <div class="loading-state">Sedang mengambil daftar mata pelajaran...</div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-card">
+      <div>© 2026 <strong>Pinterin SD</strong> • Aplikasi Belajar Mandiri Anak SD</div>
+      <a class="footer-admin-link" href="admin.html">⚙️ Masuk Dashboard Admin</a>
+    </footer>
+  </main>
+
+  <!-- Install APK Guide Modal -->
+  <div id="guideModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="guideModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="guideModalTitle">📖 Cara Pasang APK Pinterin SD</h3>
+        <button id="closeGuideBtn" type="button" class="modal-close" aria-label="Tutup">✕</button>
+      </div>
+      <ol class="guide-steps">
+        <li class="guide-step">
+          <div class="step-num">1</div>
+          <div>
+            <strong>Unduh File APK Terbaru</strong>
+            <span>Tekan tombol hijau <b>Unduh APK Terbaru</b> di halaman utama, lalu tunggu sampai file <code>.apk</code> selesai terunduh.</span>
+          </div>
+        </li>
+        <li class="guide-step">
+          <div class="step-num">2</div>
+          <div>
+            <strong>Buka File dari Notifikasi / File Manager</strong>
+            <span>Ketuk pemberitahuan unduhan selesai di bagian atas HP, atau buka folder <b>Download / Unduhan</b> lalu pilih file Pinterin SD.</span>
+          </div>
+        </li>
+        <li class="guide-step">
+          <div class="step-num">3</div>
+          <div>
+            <strong>Izinkan Pemasangan Aplikasi</strong>
+            <span>Jika muncul peringatan keamanan karena aplikasi berasal dari luar Play Store, ketuk <b>Setelan / Pengaturan</b> lalu aktifkan <b>Izinkan dari sumber ini</b>.</span>
+          </div>
+        </li>
+        <li class="guide-step">
+          <div class="step-num">4</div>
+          <div>
+            <strong>Tekan Install &amp; Mulai Belajar!</strong>
+            <span>Kembali satu langkah, tekan <b>Install / Pasang</b>, lalu buka aplikasi Pinterin SD dan isi Nama Panggilan serta Kelas anak.</span>
+          </div>
+        </li>
+      </ol>
+      <div class="modal-tip">
+        💡 Catatan: Jika sudah punya versi lama, cukup pasang langsung versi terbaru tanpa perlu menghapus aplikasi lama agar progres aman.
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      // Fallback helper for images (handles .jpg/.png naming differences cleanly)
+      function attachImgFallback(imgEl, fallbacks, hideOnFail) {
+        let idx = 0;
+        imgEl.addEventListener('error', function () {
+          if (idx < fallbacks.length) {
+            imgEl.src = fallbacks[idx++];
+          } else if (hideOnFail) {
+            imgEl.style.display = 'none';
+          }
+        });
+      }
+
+      const fallbackMascotSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">' +
+        '<circle cx="90" cy="90" r="82" fill="#FFE082" stroke="#F59E0B" stroke-width="6"/>' +
+        '<text x="90" y="108" text-anchor="middle" font-size="74">🎒</text>' +
+        '</svg>'
+      );
+
+      attachImgFallback(document.getElementById('bgSceneImg'), ['bg-sd.png', 'bg-sd.webp'], true);
+      attachImgFallback(document.getElementById('heroMascotImg'), ['mascot-sd.jpg', 'mascot-sd.webp', fallbackMascotSvg], false);
+      attachImgFallback(document.getElementById('brandLogoImg'), ['mascot-sd.jpg', 'mascot-sd.webp', fallbackMascotSvg], false);
+
+      // UI refs
+      const elMaintBanner = document.getElementById('maintenanceBanner');
+      const elMaintText = document.getElementById('maintenanceText');
+      const elVersionBadge = document.getElementById('versionBadgeText');
+      const elReleaseNotes = document.getElementById('releaseNotesText');
+      const elDownloadBtn = document.getElementById('downloadBtn');
+      const elDownloadBtnLabel = document.getElementById('downloadBtnLabel');
+      const elApkSizeTag = document.getElementById('apkSizeTag');
+      const elApkUpdatedTag = document.getElementById('apkUpdatedTag');
+      const elAnnounceCard = document.getElementById('announceCard');
+      const elAnnounceDate = document.getElementById('announceDate');
+      const elAnnounceText = document.getElementById('announceText');
+      const elTotalSoalBadge = document.getElementById('totalSoalBadge');
+      const elGradeTabs = document.getElementById('gradeTabs');
+      const elGradeSummaryTitle = document.getElementById('gradeSummaryTitle');
+      const elGradeSummaryCount = document.getElementById('gradeSummaryCount');
+      const elSubjectList = document.getElementById('subjectList');
+      const elGuideModal = document.getElementById('guideModal');
+      const elToast = document.getElementById('toast');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => elToast.classList.remove('show'), 3200);
+      }
+
+      // Guide modal interactions
+      document.getElementById('openGuideBtn').addEventListener('click', () => {
+        elGuideModal.classList.add('open');
+      });
+      document.getElementById('closeGuideBtn').addEventListener('click', () => {
+        elGuideModal.classList.remove('open');
+      });
+      elGuideModal.addEventListener('click', (e) => {
+        if (e.target === elGuideModal) elGuideModal.classList.remove('open');
+      });
+
+      // State
+      let currentConfig = null;
+      let allSubjects = [];
+      let selectedGrade = 6;
+
+      function formatIndoDate(isoStr) {
+        if (!isoStr) return '-';
+        try {
+          const d = new Date(isoStr);
+          return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+        } catch (_) {
+          return '-';
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function getSubjectEmoji(iconName, name) {
+        const key = (String(iconName || '') + ' ' + String(name || '')).toLowerCase();
+        if (key.includes('calc') || key.includes('math') || key.includes('matematika')) return '🧮';
+        if (key.includes('book') || key.includes('indo')) return '📖';
+        if (key.includes('science') || key.includes('ipa') || key.includes('ipas') || key.includes('leaf')) return '🔬';
+        if (key.includes('pancasila') || key.includes('ppkn') || key.includes('flag') || key.includes('shield')) return '🇮🇩';
+        if (key.includes('english') || key.includes('inggris') || key.includes('globe') || key.includes('lang')) return '🔤';
+        if (key.includes('agama') || key.includes('mosque') || key.includes('religion') || key.includes('pai')) return '🕌';
+        if (key.includes('seni') || key.includes('art') || key.includes('palette') || key.includes('sbdp')) return '🎨';
+        if (key.includes('pjok') || key.includes('sport') || key.includes('olahraga')) return '⚽';
+        if (key.includes('jawa') || key.includes('daerah') || key.includes('sunda')) return '📜';
+        return '📘';
+      }
+
+      function safeColor(hex) {
+        if (typeof hex === 'string' && /^#[0-9a-fA-F]{6}$/.test(hex.trim())) {
+          return hex.trim();
+        }
+        return '#0EA5E9';
+      }
+
+      function renderConfig(cfg) {
+        currentConfig = cfg;
+        const verName = cfg.latest_version_name || '1.0.0';
+        const verCode = cfg.latest_version_code || 1;
+        const sizeText = cfg.apk_file_size && cfg.apk_file_size !== '-' ? cfg.apk_file_size : 'Segera diinfo';
+
+        elVersionBadge.textContent = `Versi ${verName} (Build ${verCode})`;
+        elReleaseNotes.textContent = cfg.release_notes || 'Pembaruan terbaru Pinterin SD.';
+        elApkSizeTag.textContent = `📦 Ukuran: ${sizeText}`;
+        elApkUpdatedTag.textContent = `🗓️ Update: ${formatIndoDate(cfg.updated_at)}`;
+
+        if (cfg.maintenance_mode) {
+          elMaintText.textContent = cfg.maintenance_message || 'Aplikasi sedang pemeliharaan singkat.';
+          elMaintBanner.classList.add('show');
+        } else {
+          elMaintBanner.classList.remove('show');
+        }
+
+        if (cfg.announcement_active && cfg.announcement_text && cfg.announcement_text.trim()) {
+          elAnnounceText.textContent = cfg.announcement_text;
+          elAnnounceDate.textContent = formatIndoDate(cfg.updated_at);
+          elAnnounceCard.classList.remove('hidden');
+        } else {
+          elAnnounceCard.classList.add('hidden');
+        }
+
+        const hasUrl = cfg.apk_download_url && cfg.apk_download_url.trim().startsWith('http');
+        if (hasUrl) {
+          elDownloadBtn.classList.remove('disabled-style');
+          elDownloadBtnLabel.textContent = `Unduh APK v${verName}`;
+        } else {
+          elDownloadBtn.classList.add('disabled-style');
+          elDownloadBtnLabel.textContent = 'APK v2 Segera Tersedia';
+        }
+      }
+
+      elDownloadBtn.addEventListener('click', function () {
+        if (!currentConfig || !currentConfig.apk_download_url || !currentConfig.apk_download_url.trim().startsWith('http')) {
+          showToast('File APK versi terbaru sedang disiapkan. Cek kembali sebentar lagi ya!');
+          return;
+        }
+        window.open(currentConfig.apk_download_url.trim(), '_blank', 'noopener');
+      });
+
+      function renderGradeTabs() {
+        elGradeTabs.innerHTML = '';
+        for (let g = 1; g <= 6; g++) {
+          const gradeSubjects = allSubjects.filter(s => Number(s.grade_id) === g);
+          const readyCount = gradeSubjects.filter(s => Number(s.active_levels) > 0).length;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'grade-tab' + (selectedGrade === g ? ' active' : '');
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', selectedGrade === g ? 'true' : 'false');
+          btn.innerHTML = `<span>Kelas ${g}</span><span class="tab-sub">${readyCount > 0 ? readyCount + ' Aktif' : 'Segera'}</span>`;
+          btn.addEventListener('click', () => {
+            selectedGrade = g;
+            renderGradeTabs();
+            renderSubjectList();
+          });
+          elGradeTabs.appendChild(btn);
+        }
+      }
+
+      function renderSubjectList() {
+        const list = allSubjects.filter(s => Number(s.grade_id) === selectedGrade);
+        const readySubjects = list.filter(s => Number(s.active_levels) > 0);
+        const totalGradeQuestions = readySubjects.reduce((acc, s) => acc + Number(s.total_questions || 0), 0);
+
+        elGradeSummaryTitle.textContent = `Kelas ${selectedGrade} SD`;
+
+        if (list.length === 0) {
+          elGradeSummaryCount.textContent = 'Segera Hadir';
+          elSubjectList.innerHTML = `
+            <div class="coming-soon-box">
+              <div class="coming-soon-emoji">🚀</div>
+              <h3>Materi Kelas ${selectedGrade} SD Segera Hadir!</h3>
+              <p>Saat ini tim sedang menyusun bank soal terbaik untuk Kelas ${selectedGrade}. Sementara itu, kamu sudah bisa mencoba latihan soal di <b>Kelas 6</b>.</p>
+            </div>
+          `;
+          return;
+        }
+
+        elGradeSummaryCount.textContent = `${readySubjects.length} Aktif • ${totalGradeQuestions} Soal Siap`;
+
+        elSubjectList.innerHTML = list.map(s => {
+          const activeLv = Number(s.active_levels || 0);
+          const totalQ = Number(s.total_questions || 0);
+          const isReady = activeLv > 0;
+          const emoji = getSubjectEmoji(s.icon_name, s.name);
+          const bg = safeColor(s.color_hex);
+
+          return `
+            <article class="subject-item ${isReady ? 'is-ready' : 'is-maint'}">
+              <div class="subject-icon-box" style="background:${bg};">${emoji}</div>
+              <div class="subject-info">
+                <div class="subject-top-row">
+                  <h3 class="subject-name">${escapeHtml(s.name)}</h3>
+                  <span class="status-pill ${isReady ? 'ready' : 'maint'}">
+                    ${isReady ? '✅ Aktif' : '🛠️ Pemeliharaan'}
+                  </span>
+                </div>
+                <p class="subject-desc">${escapeHtml(s.short_desc || (isReady ? 'Siap dipelajari di aplikasi.' : 'Sedang pembaruan soal.'))}</p>
+                <div class="subject-stats">
+                  ${isReady
+                    ? `<span class="stat-chip">🎯 ${activeLv} Level Aktif</span><span class="stat-chip">📝 ${totalQ} Soal</span>`
+                    : `<span class="stat-chip">⏳ Menunggu Pembukaan</span>`
+                  }
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      async function loadData() {
+        if (!window.PINTERIN_CONFIG || !window.supabase) {
+          elSubjectList.innerHTML = `<div class="error-state">File <code>config.js</code> belum ditemukan atau koneksi gagal dimuat.</div>`;
+          return;
+        }
+
+        const sb = window.supabase.createClient(
+          window.PINTERIN_CONFIG.SUPABASE_URL,
+          window.PINTERIN_CONFIG.SUPABASE_KEY
+        );
+
+        try {
+          const [cfgRes, statsRes] = await Promise.all([
+            sb.from('app_config').select('*').eq('id', 1).single(),
+            sb.rpc('get_subject_stats')
+          ]);
+
+          if (cfgRes.error) throw cfgRes.error;
+          if (statsRes.error) throw statsRes.error;
+
+          renderConfig(cfgRes.data);
+          allSubjects = Array.isArray(statsRes.data) ? statsRes.data : [];
+
+          const totalActiveQuestions = allSubjects
+            .filter(s => Number(s.active_levels) > 0)
+            .reduce((acc, s) => acc + Number(s.total_questions || 0), 0);
+
+          elTotalSoalBadge.textContent = `${totalActiveQuestions} Soal Aktif`;
+          renderGradeTabs();
+          renderSubjectList();
+        } catch (err) {
+          console.error(err);
+          elVersionBadge.textContent = 'Gagal memuat data';
+          elReleaseNotes.textContent = 'Periksa koneksi internet lalu tekan Muat Ulang.';
+          elSubjectList.innerHTML = `
+            <div class="error-state">
+              <div>Gagal terhubung ke server Pinterin SD.</div>
+              <button type="button" class="btn-retry" onclick="location.reload()">🔄 Muat Ulang</button>
+            </div>
+          `;
+        }
+      }
+
+      loadData();
+    })();
+  </script>
+</body>
+</html>
