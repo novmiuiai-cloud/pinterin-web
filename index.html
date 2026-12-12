@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light only" />
   <title>Pinterin SD — Belajar Seru Kelas 1–6</title>
   <meta name="description" content="Halaman resmi unduh APK Pinterin SD, papan pengumuman, dan status mata pelajaran Kelas 1 sampai 6 SD." />
   <meta name="theme-color" content="#FF8A3D" />
@@ -11,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
+      color-scheme: light only;
       --bg-fallback-top: #FFF8E7;
       --bg-fallback-bottom: #E8F6E8;
       --ink-dark: #2B2118;
@@ -26,28 +28,33 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
       margin: 0;
       padding: 0;
       min-height: 100%;
+      background-color: var(--bg-fallback-top);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      position: relative;
       font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       color: var(--ink-dark);
-      background-color: var(--bg-fallback-top);
+      background: transparent;
       line-height: 1.45;
     }
 
-    /* Static fixed background layer (works reliably on iOS Safari & Android) */
+    /* Static fixed background layer (z-index: 0 so iOS WKWebView never hides it behind body) */
     .bg-scene {
       position: fixed;
       inset: 0;
-      z-index: -2;
+      z-index: 0;
       background-color: var(--bg-fallback-top);
-      background-image:
-        linear-gradient(180deg, #FFF9EB 0%, #FFF3D6 45%, #E7F5DC 100%);
-      background-size: cover;
-      background-position: center top;
-      background-repeat: no-repeat;
+      background-image: linear-gradient(180deg, #FFF9EB 0%, #FFF3D6 45%, #E7F5DC 100%);
       pointer-events: none;
+      overflow: hidden;
     }
 
     .bg-scene img {
@@ -58,24 +65,13 @@
       display: block;
     }
 
-    .bg-soft-veil {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background: linear-gradient(
-        180deg,
-        rgba(255, 250, 238, 0.22) 0%,
-        rgba(255, 249, 234, 0.34) 55%,
-        rgba(255, 250, 238, 0.18) 100%
-      );
-      pointer-events: none;
-    }
-
     .page-wrap {
+      position: relative;
+      z-index: 2;
       width: 100%;
       max-width: 560px;
       margin: 0 auto;
-      padding: 16px 16px 40px;
+      padding: 16px 16px 150px;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -137,24 +133,27 @@
       color: #7A5C3E;
     }
 
-    .admin-pill {
-      text-decoration: none;
-      background: #F1F5F9;
-      color: #475569;
-      border: 2px solid #CBD5E1;
+    .info-pill {
+      background: #E0F2FE;
+      color: #0369A1;
+      border: 2px solid #7DD3FC;
       border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 0.78rem;
-      font-weight: 800;
+      padding: 7px 13px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 900;
       display: inline-flex;
       align-items: center;
       gap: 5px;
       flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #BAE6FD;
       transition: transform 0.12s ease, background 0.15s ease;
     }
 
-    .admin-pill:active {
-      transform: scale(0.96);
+    .info-pill:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #BAE6FD;
     }
 
     /* Global Maintenance Alert - Solid Coral */
@@ -704,31 +703,17 @@
       cursor: pointer;
     }
 
-    /* Footer Pill - Solid */
+    /* Footer Pill - Clean Solid (No Admin Link) */
     .footer-card {
       background: #FFFFFF;
-      border: 2.5px solid #E2E8F0;
+      border: 2.5px solid #FFD485;
       border-radius: 20px;
       padding: 13px 16px;
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 800;
-      color: #64748B;
+      color: #6B533B;
       box-shadow: var(--shadow-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .footer-admin-link {
-      color: #475569;
-      text-decoration: none;
-      font-size: 0.78rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #F1F5F9;
-      border: 1.5px solid #CBD5E1;
     }
 
     /* Modal Dialog - Solid Cheerful */
@@ -759,6 +744,10 @@
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
     }
 
+    .modal-card.credits-card {
+      border-color: #FFBD4A;
+    }
+
     .modal-head {
       display: flex;
       align-items: center;
@@ -772,6 +761,10 @@
       font-family: 'Fredoka', 'Nunito', sans-serif;
       font-size: 1.18rem;
       color: #0C4A6E;
+    }
+
+    .credits-card .modal-head h3 {
+      color: #B45309;
     }
 
     .modal-close {
@@ -844,6 +837,73 @@
       color: #713F12;
     }
 
+    /* Credits / Contributors List */
+    .credit-intro {
+      margin: 0 0 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #574838;
+    }
+
+    .credit-section-title {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 0.92rem;
+      color: #9A3412;
+      margin: 12px 0 8px;
+    }
+
+    .credit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .credit-item {
+      background: #FFFBEB;
+      border: 2px solid #FDE68A;
+      border-radius: 16px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .credit-item.tech {
+      background: #F0F9FF;
+      border-color: #BAE6FD;
+    }
+
+    .credit-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: #F59E0B;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .credit-item.tech .credit-icon {
+      background: #0284C7;
+    }
+
+    .credit-item strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #2B2118;
+      margin-bottom: 2px;
+    }
+
+    .credit-item span {
+      display: block;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: #5C4C3D;
+    }
+
     /* Toast Notice */
     .toast {
       position: fixed;
@@ -872,11 +932,10 @@
   </style>
 </head>
 <body>
-  <!-- Fixed Static Background Illustration -->
+  <!-- Fixed Static Background Illustration (visible behind cards on all iOS/Android browsers) -->
   <div class="bg-scene" aria-hidden="true">
     <img id="bgSceneImg" src="bg-sd.jpg" alt="" />
   </div>
-  <div class="bg-soft-veil" aria-hidden="true"></div>
 
   <main class="page-wrap">
     <!-- Top Brand Header -->
@@ -890,9 +949,9 @@
           <p>Belajar Seru Kelas 1–6</p>
         </div>
       </div>
-      <a class="admin-pill" href="admin.html" title="Masuk Panel Admin">
-        🔒 Admin
-      </a>
+      <button id="openCreditsBtn" type="button" class="info-pill" title="Info & Kontributor Pinterin SD">
+        ℹ️ Info
+      </button>
     </header>
 
     <!-- Global Maintenance Alert (shown only if active) -->
@@ -975,10 +1034,9 @@
       </div>
     </section>
 
-    <!-- Footer -->
+    <!-- Footer (Clean Public Footer) -->
     <footer class="footer-card">
       <div>© 2026 <strong>Pinterin SD</strong> • Aplikasi Belajar Mandiri Anak SD</div>
-      <a class="footer-admin-link" href="admin.html">⚙️ Masuk Dashboard Admin</a>
     </footer>
   </main>
 
@@ -1025,6 +1083,74 @@
     </div>
   </div>
 
+  <!-- Info & Contributors Modal -->
+  <div id="creditsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="creditsModalTitle">
+    <div class="modal-card credits-card">
+      <div class="modal-head">
+        <h3 id="creditsModalTitle">✨ Info &amp; Kontributor Pinterin SD</h3>
+        <button id="closeCreditsBtn" type="button" class="modal-close" aria-label="Tutup">✕</button>
+      </div>
+
+      <p class="credit-intro">
+        <b>Pinterin SD</b> dibangun sebagai aplikasi latihan soal mandiri gratis untuk siswa Kelas 1–6 SD berkat kolaborasi pembuat proyek dan teknologi pendukung berikut:
+      </p>
+
+      <div class="credit-section-title">👨‍💻 Pengembang &amp; Kontributor</div>
+      <div class="credit-list">
+        <div class="credit-item">
+          <div class="credit-icon">🚀</div>
+          <div>
+            <strong>novmiui (Inisiator &amp; Pengelola Proyek)</strong>
+            <span>Penggagas konsep Pinterin SD, pengarah desain, kurasi bank soal, pengujian aplikasi, serta pengelola rilis APK &amp; website.</span>
+          </div>
+        </div>
+        <div class="credit-item">
+          <div class="credit-icon">🤖</div>
+          <div>
+            <strong>Gemini AI (Asisten Teknis &amp; Konten)</strong>
+            <span>Membantu perancangan sistem database, kode APK &amp; website, ilustrasi visual, serta penyusunan dan audit soal latihan.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="credit-section-title">⚙️ Teknologi &amp; Layanan di Balik Layar</div>
+      <div class="credit-list">
+        <div class="credit-item tech">
+          <div class="credit-icon">📱</div>
+          <div>
+            <strong>Kotlin &amp; Jetpack Compose (Android)</strong>
+            <span>Pondasi aplikasi Android Pinterin SD agar ringan, cepat, dan nyaman dipakai di berbagai HP Android.</span>
+          </div>
+        </div>
+        <div class="credit-item tech">
+          <div class="credit-icon">🗄️</div>
+          <div>
+            <strong>Supabase</strong>
+            <span>Basis data cloud untuk bank soal, profil perangkat 1 HP, sinkronisasi bintang/koin, dan keamanan data.</span>
+          </div>
+        </div>
+        <div class="credit-item tech">
+          <div class="credit-icon">🌐</div>
+          <div>
+            <strong>GitHub, GitHub Actions &amp; GitHub Pages</strong>
+            <span>Penyimpanan kode sumber, kompilasi otomatis file APK, distribusi rilis, serta hosting halaman web resmi ini.</span>
+          </div>
+        </div>
+        <div class="credit-item tech">
+          <div class="credit-icon">📚</div>
+          <div>
+            <strong>Referensi Kurikulum Merdeka SD &amp; Google Fonts</strong>
+            <span>Acuan penyusunan materi latihan Kelas 1–6 serta huruf Fredoka &amp; Nunito yang ramah dibaca anak-anak.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-tip">
+        ❤️ Terima kasih kepada para orang tua dan siswa SD yang ikut menguji serta mendukung perkembangan Pinterin SD!
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -1032,7 +1158,7 @@
   <script src="config.js"></script>
   <script>
     (function () {
-      // Fallback helper for images (handles .jpg/.png naming differences cleanly)
+      // Fallback helper for images (handles .jpg/.JPG/.png/.PNG naming differences cleanly)
       function attachImgFallback(imgEl, fallbacks, hideOnFail) {
         let idx = 0;
         imgEl.addEventListener('error', function () {
@@ -1051,9 +1177,9 @@
         '</svg>'
       );
 
-      attachImgFallback(document.getElementById('bgSceneImg'), ['bg-sd.png', 'bg-sd.webp'], true);
-      attachImgFallback(document.getElementById('heroMascotImg'), ['mascot-sd.jpg', 'mascot-sd.webp', fallbackMascotSvg], false);
-      attachImgFallback(document.getElementById('brandLogoImg'), ['mascot-sd.jpg', 'mascot-sd.webp', fallbackMascotSvg], false);
+      attachImgFallback(document.getElementById('bgSceneImg'), ['bg-sd.JPG', 'bg-sd.png', 'bg-sd.PNG', 'bg-sd.jpeg', 'bg-sd.webp'], true);
+      attachImgFallback(document.getElementById('heroMascotImg'), ['mascot-sd.PNG', 'mascot-sd.jpg', 'mascot-sd.JPG', 'mascot-sd.webp', fallbackMascotSvg], false);
+      attachImgFallback(document.getElementById('brandLogoImg'), ['mascot-sd.PNG', 'mascot-sd.jpg', 'mascot-sd.JPG', 'mascot-sd.webp', fallbackMascotSvg], false);
 
       // UI refs
       const elMaintBanner = document.getElementById('maintenanceBanner');
@@ -1073,6 +1199,7 @@
       const elGradeSummaryCount = document.getElementById('gradeSummaryCount');
       const elSubjectList = document.getElementById('subjectList');
       const elGuideModal = document.getElementById('guideModal');
+      const elCreditsModal = document.getElementById('creditsModal');
       const elToast = document.getElementById('toast');
 
       let toastTimer = null;
@@ -1092,6 +1219,17 @@
       });
       elGuideModal.addEventListener('click', (e) => {
         if (e.target === elGuideModal) elGuideModal.classList.remove('open');
+      });
+
+      // Credits / Info modal interactions
+      document.getElementById('openCreditsBtn').addEventListener('click', () => {
+        elCreditsModal.classList.add('open');
+      });
+      document.getElementById('closeCreditsBtn').addEventListener('click', () => {
+        elCreditsModal.classList.remove('open');
+      });
+      elCreditsModal.addEventListener('click', (e) => {
+        if (e.target === elCreditsModal) elCreditsModal.classList.remove('open');
       });
 
       // State
