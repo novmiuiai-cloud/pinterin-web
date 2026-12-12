@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pinterin SD — Admin Panel Kontrol</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0D1524" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #0D1524;
+      --bg-card: #152033;
+      --bg-surface: #1B2940;
+      --bg-input: #101A2B;
+      --border-subtle: #263652;
+      --border-focus: #4B7BC4;
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --teal-accent: #52B7A0;
+      --teal-bg: rgba(82, 183, 160, 0.14);
+      --teal-border: rgba(82, 183, 160, 0.34);
+      --blue-btn: #3B72C4;
+      --blue-btn-hover: #4A82D6;
+      --slate-btn: #3B4C66;
+      --slate-btn-hover: #4B5F7E;
+      --amber-accent: #E2A94B;
+      --amber-bg: rgba(226, 169, 75, 0.14);
+      --amber-border: rgba(226, 169, 75, 0.32);
+      --coral-btn: #D14D4D;
+      --coral-btn-hover: #E05C5C;
+      --coral-bg: rgba(209, 77, 77, 0.12);
+      --coral-border: rgba(209, 77, 77, 0.42);
+      --radius-card: 16px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Login View */
+    .login-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 26px 22px 24px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.38);
+    }
+
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .shield-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(82, 183, 160, 0.16);
+      border: 1px solid var(--teal-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--teal-accent);
+      flex-shrink: 0;
+    }
+
+    .shield-box svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .login-brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--text-primary);
+    }
+
+    .login-brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .input, .textarea, .select {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      padding: 11px 12px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .input:focus, .textarea:focus, .select:focus {
+      border-color: var(--border-focus);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 82px;
+      line-height: 1.5;
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, opacity 0.15s ease, transform 0.1s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 12px 16px;
+    }
+
+    .btn-blue {
+      background: var(--blue-btn);
+      color: #FFFFFF;
+    }
+
+    .btn-blue:hover {
+      background: var(--blue-btn-hover);
+    }
+
+    .btn-slate {
+      background: var(--slate-btn);
+      color: var(--text-primary);
+    }
+
+    .btn-slate:hover {
+      background: var(--slate-btn-hover);
+    }
+
+    .btn-coral {
+      background: var(--coral-btn);
+      color: #FFFFFF;
+    }
+
+    .btn-coral:hover {
+      background: var(--coral-btn-hover);
+    }
+
+    .btn-outline-coral {
+      background: transparent;
+      color: #E87A7A;
+      border: 1px solid var(--coral-border);
+    }
+
+    .btn-outline-coral:hover {
+      background: var(--coral-bg);
+    }
+
+    .btn-outline-slate {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-outline-slate:hover {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .btn-sm {
+      font-size: 0.76rem;
+      padding: 7px 11px;
+      border-radius: 8px;
+    }
+
+    .login-error {
+      background: var(--coral-bg);
+      border: 1px solid var(--coral-border);
+      color: #FCA5A5;
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      margin-bottom: 14px;
+    }
+
+    .login-footer {
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .login-footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.8rem;
+    }
+
+    .login-footer a:hover {
+      color: var(--text-primary);
+    }
+
+    /* Dashboard Layout */
+    .app-wrap {
+      width: 100%;
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 14px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Admin Header */
+    .admin-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .header-left h1 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      line-height: 1.2;
+    }
+
+    .header-left p {
+      margin: 1px 0 0;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .online-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--teal-bg);
+      border: 1px solid var(--teal-border);
+      color: var(--teal-accent);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .online-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal-accent);
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--text-primary);
+      border-color: #3D5275;
+    }
+
+    .icon-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* 3 Summary Stat Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 13px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stat-icon {
+      color: var(--text-secondary);
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.71rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Panel Cards */
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      padding: 16px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .card-sub {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+    }
+
+    /* Control Rows */
+    .control-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+    }
+
+    .control-row + .control-row {
+      border-top: 1px solid rgba(38, 54, 82, 0.55);
+    }
+
+    .control-label {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .control-hint {
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    /* Modern Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #334155;
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+    }
+
+    .slider::before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #FFFFFF;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--teal-accent);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    .switch input:disabled + .slider {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .inline-maint-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(38, 54, 82, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .inline-row-end {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Search & Filter */
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box .input {
+      padding-left: 34px;
+    }
+
+    .grade-filter-select {
+      width: 108px;
+      flex-shrink: 0;
+    }
+
+    /* Student Rows */
+    .student-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .student-row {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .student-row.blocked {
+      border-color: var(--coral-border);
+      background: rgba(209, 77, 77, 0.06);
+    }
+
+    .student-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .student-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .student-meta {
+      margin-top: 3px;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .student-coin {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .student-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .card-footer-actions {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(38, 54, 82, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Subject Audit Rows */
+    .subject-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .subject-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+    }
+
+    .subject-left {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .subject-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .subject-meta {
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .subject-right {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .badge {
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-teal {
+      background: var(--teal-bg);
+      border: 1px solid var(--teal-border);
+      color: var(--teal-accent);
+    }
+
+    .badge-amber {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-accent);
+    }
+
+    .badge-coral {
+      background: var(--coral-bg);
+      border: 1px solid var(--coral-border);
+      color: #F87171;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px 12px;
+      background: var(--bg-input);
+      border: 1px dashed var(--border-subtle);
+      border-radius: 12px;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 20, 0.76);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .modal-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mode-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .mode-pill {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      border-radius: 9px;
+      padding: 8px 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .mode-pill.active {
+      background: rgba(59, 114, 196, 0.22);
+      border-color: var(--blue-btn);
+      color: #FFFFFF;
+    }
+
+    .warning-note {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: #FCD34D;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      margin-bottom: 14px;
+    }
+
+    .danger-note {
+      background: var(--coral-bg);
+      border: 1px solid var(--coral-border);
+      color: #FCA5A5;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      margin-bottom: 14px;
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .log-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 0.78rem;
+    }
+
+    .log-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .log-sub {
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(18px);
+      background: #1E293B;
+      border: 1px solid #3B5175;
+      color: #F8FAFC;
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 250;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      padding-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <section id="loginView" class="login-shell">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="shield-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>PINTERIN SD</h1>
+          <p>Admin Panel Kontrol</p>
+        </div>
+      </div>
+
+      <div id="loginError" class="login-error hidden"></div>
+
+      <form id="loginForm">
+        <div class="field-group">
+          <label class="field-label" for="loginEmail">Email Admin</label>
+          <input id="loginEmail" class="input" type="email" autocomplete="username" placeholder="nov@pinterin.sd" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="loginPassword">Password</label>
+          <input id="loginPassword" class="input" type="password" autocomplete="current-password" placeholder="Masukkan password admin" required />
+        </div>
+        <button id="loginSubmitBtn" type="submit" class="btn btn-blue btn-full">Masuk ke Panel Kontrol</button>
+      </form>
+
+      <div class="login-footer">
+        <a href="index.html">← Kembali ke Halaman Publik</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD VIEW -->
+  <main id="dashboardView" class="app-wrap hidden">
+    <!-- Header -->
+    <header class="admin-header">
+      <div class="header-left">
+        <div class="shield-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>PINTERIN SD</h1>
+          <p>Admin Panel Kontrol</p>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <span class="online-badge"><span class="online-dot"></span> Online</span>
+        <a class="icon-btn" href="index.html" title="Lihat Web Publik" aria-label="Lihat Web Publik">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+        </a>
+        <button id="refreshBtn" type="button" class="icon-btn" title="Muat Ulang Data" aria-label="Muat Ulang Data">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+        </button>
+        <button id="logoutBtn" type="button" class="icon-btn" title="Keluar" aria-label="Keluar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 3 Summary Cards -->
+    <section class="stats-grid" aria-label="Ringkasan Sistem">
+      <div class="stat-card">
+        <div class="stat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div id="statStudents" class="stat-value">0</div>
+        <div class="stat-label">Siswa</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 11 12 14 22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+        </div>
+        <div id="statQuestions" class="stat-value">0</div>
+        <div class="stat-label">Soal Aktif</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </div>
+        <div id="statApkVersion" class="stat-value">v1.0.0</div>
+        <div class="stat-label">Versi APK</div>
+      </div>
+    </section>
+
+    <!-- Card 1: Kendali Aplikasi & Versi -->
+    <section class="panel-card">
+      <div class="card-head">
+        <h2 class="card-title">Kendali Aplikasi &amp; Versi</h2>
+        <span id="configUpdatedLabel" class="card-sub">-</span>
+      </div>
+
+      <div class="control-row">
+        <div>
+          <div class="control-label">Mode Maintenance Global</div>
+          <div class="control-hint">Menutup akses kuis sementara di seluruh HP</div>
+        </div>
+        <label class="switch">
+          <input id="toggleMaintenance" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div id="maintMessageWrap" class="inline-maint-box hidden">
+        <label class="field-label" for="maintMessageInput" style="margin-bottom:0;">Pesan Maintenance (tampil di Web &amp; APK)</label>
+        <input id="maintMessageInput" class="input" type="text" placeholder="Sedang perawatan server sebentar..." />
+        <div style="display:flex;justify-content:flex-end;">
+          <button id="saveMaintMsgBtn" type="button" class="btn btn-slate btn-sm">Simpan Pesan</button>
+        </div>
+      </div>
+
+      <div class="control-row">
+        <div>
+          <div class="control-label">Wajib Update (Force Update)</div>
+          <div class="control-hint" id="forceUpdateHint">Blokir APK lama di bawah Build 1</div>
+        </div>
+        <label class="switch">
+          <input id="toggleForceUpdate" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="control-row">
+        <div style="min-width:0;flex:1;">
+          <div class="control-label" id="apkVersionRowTitle">Link APK: v1.0.0</div>
+          <div class="control-hint" id="apkUrlPreview">Belum ada link unduhan APK</div>
+        </div>
+        <button id="openVersionModalBtn" type="button" class="btn btn-blue btn-sm">Ubah Versi</button>
+      </div>
+    </section>
+
+    <!-- Card 2: Pengumuman (Web & APK) -->
+    <section class="panel-card">
+      <div class="card-head">
+        <h2 class="card-title">Pengumuman (Web &amp; APK)</h2>
+        <label class="switch" title="Aktifkan/Matikan Pengumuman">
+          <input id="toggleAnnouncement" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <textarea id="announcementInput" class="textarea" placeholder="Tulis pengumuman resmi yang tampil di Website Publik dan pop-up APK..."></textarea>
+
+      <div class="inline-row-end">
+        <span id="announceVerLabel" class="card-sub" style="margin-right:auto;">Versi pop-up: #1</span>
+        <button id="publishAnnounceBtn" type="button" class="btn btn-blue btn-sm">Terbitkan</button>
+      </div>
+    </section>
+
+    <!-- Card 3: Kontrol Siswa & Koin -->
+    <section class="panel-card">
+      <div class="card-head">
+        <h2 class="card-title">Kontrol Siswa &amp; Koin</h2>
+        <span id="studentCountLabel" class="card-sub">0 perangkat</span>
+      </div>
+
+      <div class="search-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input id="studentSearchInput" class="input" type="search" placeholder="Cari nama atau kode siswa..." />
+        </div>
+        <select id="studentGradeFilter" class="select grade-filter-select" aria-label="Filter Kelas">
+          <option value="ALL">Semua</option>
+          <option value="6">Kelas 6</option>
+          <option value="5">Kelas 5</option>
+          <option value="4">Kelas 4</option>
+          <option value="3">Kelas 3</option>
+          <option value="2">Kelas 2</option>
+          <option value="1">Kelas 1</option>
+        </select>
+      </div>
+
+      <div id="studentList" class="student-list">
+        <div class="empty-state">Memuat data perangkat siswa...</div>
+      </div>
+
+      <div class="card-footer-actions">
+        <button id="openGlobalResetBtn" type="button" class="btn btn-outline-coral btn-sm">Reset Massal</button>
+        <button id="openLogsBtn" type="button" class="btn btn-outline-slate btn-sm">Riwayat Log</button>
+      </div>
+    </section>
+
+    <!-- Card 4: Status Mapel -->
+    <section class="panel-card">
+      <div class="card-head">
+        <h2 class="card-title">Status Mapel &amp; Audit Soal</h2>
+        <select id="subjectGradeFilter" class="select" style="width:auto;padding:5px 10px;font-size:0.78rem;">
+          <option value="6">Kelas 6</option>
+        </select>
+      </div>
+
+      <div id="subjectList" class="subject-list">
+        <div class="empty-state">Memuat status mata pelajaran...</div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Pinterin SD • Kendali penuh terhubung aman via Supabase RLS
+    </div>
+  </main>
+
+  <!-- MODAL: UBAH VERSI & LINK APK -->
+  <div id="versionModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Pengaturan Versi &amp; Link APK</h3>
+        <button type="button" class="modal-close" data-close-modal="versionModal">✕</button>
+      </div>
+      <form id="versionForm">
+        <div class="modal-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="verNameInput">Nama Versi</label>
+            <input id="verNameInput" class="input" type="text" placeholder="2.0.0" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="verCodeInput">Version Code (Build)</label>
+            <input id="verCodeInput" class="input" type="number" min="1" required />
+          </div>
+        </div>
+
+        <div class="modal-grid-2">
+          <div class="field-group">
+            <label class="field-label" for="minVerCodeInput">Min. Build Wajib Update</label>
+            <input id="minVerCodeInput" class="input" type="number" min="1" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="apkSizeInput">Ukuran File</label>
+            <input id="apkSizeInput" class="input" type="text" placeholder="14.5 MB" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="apkUrlInput">Link Unduh APK (GitHub Releases)</label>
+          <input id="apkUrlInput" class="input" type="url" placeholder="https://github.com/.../releases/download/.../pinterin.apk" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="releaseNotesInput">Catatan Pembaruan (tampil di Web Publik)</label>
+          <textarea id="releaseNotesInput" class="textarea" placeholder="Perbaikan sistem profil, syarat Bintang 2, dan soal terbaru..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="modalMaintMsgInput">Pesan Mode Maintenance Global</label>
+          <input id="modalMaintMsgInput" class="input" type="text" placeholder="Aplikasi sedang pemeliharaan singkat..." />
+        </div>
+
+        <div class="inline-row-end">
+          <button type="button" class="btn btn-outline-slate btn-sm" data-close-modal="versionModal">Batal</button>
+          <button id="saveVersionBtn" type="submit" class="btn btn-blue btn-sm">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: KELOLA / POTONG KOIN SISWA -->
+  <div id="coinModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="coinModalTitle">Kelola Koin Siswa</h3>
+        <button type="button" class="modal-close" data-close-modal="coinModal">✕</button>
+      </div>
+
+      <div id="coinStudentSummary" class="warning-note" style="background:var(--bg-surface);border-color:var(--border-subtle);color:var(--text-primary);"></div>
+
+      <div class="mode-pills" id="coinModePills">
+        <button type="button" class="mode-pill active" data-coin-mode="DEDUCT_REWARD">Potong Hadiah</button>
+        <button type="button" class="mode-pill" data-coin-mode="ADMIN_RESET_COIN">Reset ke 0</button>
+        <button type="button" class="mode-pill" data-coin-mode="ADMIN_EDIT_COIN">Set Saldo</button>
+      </div>
+
+      <form id="coinForm">
+        <div id="coinAmountGroup" class="field-group">
+          <label id="coinAmountLabel" class="field-label" for="coinAmountInput">Jumlah Koin Dipotong</label>
+          <input id="coinAmountInput" class="input" type="number" min="0" placeholder="Contoh: 50" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="coinNoteInput">Catatan Riwayat</label>
+          <input id="coinNoteInput" class="input" type="text" placeholder="Contoh: Tukar pulpen gel / buku tulis" />
+        </div>
+
+        <div class="card-sub" style="margin-bottom:14px;">
+          Status level dan bintang anak tidak ikut terhapus sehingga tetap anti-farming.
+        </div>
+
+        <div class="inline-row-end">
+          <button type="button" class="btn btn-outline-slate btn-sm" data-close-modal="coinModal">Batal</button>
+          <button id="saveCoinBtn" type="submit" class="btn btn-blue btn-sm">Proses Koin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: RESET LEVEL SISWA -->
+  <div id="resetLevelModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Reset Level &amp; Bintang Siswa</h3>
+        <button type="button" class="modal-close" data-close-modal="resetLevelModal">✕</button>
+      </div>
+
+      <div id="resetLevelSummary" class="warning-note"></div>
+
+      <form id="resetLevelForm">
+        <div class="field-group">
+          <label class="field-label" for="resetLevelNoteInput">Catatan (opsional)</label>
+          <input id="resetLevelNoteInput" class="input" type="text" value="Reset level oleh Admin" />
+        </div>
+        <div class="inline-row-end">
+          <button type="button" class="btn btn-outline-slate btn-sm" data-close-modal="resetLevelModal">Batal</button>
+          <button id="confirmResetLevelBtn" type="submit" class="btn btn-coral btn-sm">Ya, Reset Level</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: RESET MASSAL -->
+  <div id="globalResetModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Reset Massal Semua Perangkat</h3>
+        <button type="button" class="modal-close" data-close-modal="globalResetModal">✕</button>
+      </div>
+
+      <div class="danger-note">
+        Perhatian: Aksi ini berlaku untuk <b>seluruh perangkat siswa</b> dan tidak bisa dibatalkan.
+      </div>
+
+      <form id="globalResetForm">
+        <div class="field-group">
+          <label class="field-label" for="globalResetMode">Pilih Jenis Reset Massal</label>
+          <select id="globalResetMode" class="select">
+            <option value="COIN">Reset Koin Saja (Level &amp; Bintang tetap aman)</option>
+            <option value="LEVEL">Reset Level &amp; Bintang Saja (Koin tetap aman)</option>
+            <option value="ALL">Reset Total Semua (Koin + Level + Bintang)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="globalResetNote">Catatan Riwayat</label>
+          <input id="globalResetNote" class="input" type="text" placeholder="Contoh: Awal semester baru / selesai uji coba" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="globalResetConfirm">Ketik <b>RESET</b> untuk konfirmasi</label>
+          <input id="globalResetConfirm" class="input" type="text" autocomplete="off" placeholder="RESET" required />
+        </div>
+
+        <div class="inline-row-end">
+          <button type="button" class="btn btn-outline-slate btn-sm" data-close-modal="globalResetModal">Batal</button>
+          <button id="confirmGlobalResetBtn" type="submit" class="btn btn-coral btn-sm">Jalankan Reset Massal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: RIWAYAT LOG -->
+  <div id="logsModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Riwayat Aksi &amp; Koin</h3>
+        <button type="button" class="modal-close" data-close-modal="logsModal">✕</button>
+      </div>
+      <div id="logsContainer" class="log-list">
+        <div class="empty-state">Memuat riwayat...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      if (!window.PINTERIN_CONFIG || !window.supabase) {
+        alert('config.js atau library Supabase gagal dimuat.');
+        return;
+      }
+
+      const CFG = window.PINTERIN_CONFIG;
+      const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_KEY);
+
+      // Views & Login
+      const loginView = document.getElementById('loginView');
+      const dashboardView = document.getElementById('dashboardView');
+      const loginForm = document.getElementById('loginForm');
+      const loginEmail = document.getElementById('loginEmail');
+      const loginPassword = document.getElementById('loginPassword');
+      const loginError = document.getElementById('loginError');
+      const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+
+      // Stats
+      const statStudents = document.getElementById('statStudents');
+      const statQuestions = document.getElementById('statQuestions');
+      const statApkVersion = document.getElementById('statApkVersion');
+
+      // Controls
+      const configUpdatedLabel = document.getElementById('configUpdatedLabel');
+      const toggleMaintenance = document.getElementById('toggleMaintenance');
+      const maintMessageWrap = document.getElementById('maintMessageWrap');
+      const maintMessageInput = document.getElementById('maintMessageInput');
+      const saveMaintMsgBtn = document.getElementById('saveMaintMsgBtn');
+      const toggleForceUpdate = document.getElementById('toggleForceUpdate');
+      const forceUpdateHint = document.getElementById('forceUpdateHint');
+      const apkVersionRowTitle = document.getElementById('apkVersionRowTitle');
+      const apkUrlPreview = document.getElementById('apkUrlPreview');
+
+      // Announcement
+      const toggleAnnouncement = document.getElementById('toggleAnnouncement');
+      const announcementInput = document.getElementById('announcementInput');
+      const announceVerLabel = document.getElementById('announceVerLabel');
+      const publishAnnounceBtn = document.getElementById('publishAnnounceBtn');
+
+      // Students
+      const studentCountLabel = document.getElementById('studentCountLabel');
+      const studentSearchInput = document.getElementById('studentSearchInput');
+      const studentGradeFilter = document.getElementById('studentGradeFilter');
+      const studentList = document.getElementById('studentList');
+
+      // Subjects
+      const subjectGradeFilter = document.getElementById('subjectGradeFilter');
+      const subjectList = document.getElementById('subjectList');
+
+      // Toast
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+      }
+
+      // Modal helpers
+      function openModal(id) {
+        document.getElementById(id).classList.add('open');
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.remove('open');
+      }
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(bd => {
+        bd.addEventListener('click', (e) => {
+          if (e.target === bd) bd.classList.remove('open');
+        });
+      });
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function formatDateTime(iso) {
+        if (!iso) return '-';
+        try {
+          const d = new Date(iso);
+          return d.toLocaleString('id-ID', {
+            day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
+          });
+        } catch (_) {
+          return '-';
+        }
+      }
+
+      // State
+      let appConfig = null;
+      let allStudents = [];
+      let allSubjects = [];
+      let activeStudentForCoin = null;
+      let activeCoinMode = 'DEDUCT_REWARD';
+      let activeStudentForReset = null;
+
+      // Auth Handling
+      async function verifyAndShowDashboard(session) {
+        if (!session || !session.user) {
+          dashboardView.classList.add('hidden');
+          loginView.classList.remove('hidden');
+          return;
+        }
+        if (session.user.id !== CFG.ADMIN_UID) {
+          await sb.auth.signOut();
+          loginError.textContent = 'Akses ditolak: akun ini bukan Admin Pinterin SD.';
+          loginError.classList.remove('hidden');
+          dashboardView.classList.add('hidden');
+          loginView.classList.remove('hidden');
+          return;
+        }
+        loginView.classList.add('hidden');
+        dashboardView.classList.remove('hidden');
+        await loadAllDashboardData();
+      }
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        loginError.classList.add('hidden');
+        loginSubmitBtn.disabled = true;
+        loginSubmitBtn.textContent = 'Memeriksa akun...';
+
+        try {
+          const { data, error } = await sb.auth.signInWithPassword({
+            email: loginEmail.value.trim(),
+            password: loginPassword.value
+          });
+          if (error) throw error;
+          await verifyAndShowDashboard(data.session);
+        } catch (err) {
+          loginError.textContent = 'Login gagal: periksa kembali email dan password admin.';
+          loginError.classList.remove('hidden');
+        } finally {
+          loginSubmitBtn.disabled = false;
+          loginSubmitBtn.textContent = 'Masuk ke Panel Kontrol';
+        }
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', async () => {
+        await sb.auth.signOut();
+        loginPassword.value = '';
+        dashboardView.classList.add('hidden');
+        loginView.classList.remove('hidden');
+        showToast('Berhasil keluar dari Panel Admin.');
+      });
+
+      document.getElementById('refreshBtn').addEventListener('click', async () => {
+        showToast('Menyegarkan data...');
+        await loadAllDashboardData();
+      });
+
+      // Load Dashboard Data
+      async function loadAllDashboardData() {
+        try {
+          const [cfgRes, stuRes, subRes] = await Promise.all([
+            sb.from('app_config').select('*').eq('id', 1).single(),
+            sb.from('students').select('*').order('last_active_at', { ascending: false }),
+            sb.rpc('get_subject_stats')
+          ]);
+
+          if (cfgRes.error) throw cfgRes.error;
+          if (stuRes.error) throw stuRes.error;
+          if (subRes.error) throw subRes.error;
+
+          appConfig = cfgRes.data;
+          allStudents = Array.isArray(stuRes.data) ? stuRes.data : [];
+          allSubjects = Array.isArray(subRes.data) ? subRes.data : [];
+
+          renderStats();
+          renderConfigSection();
+          renderStudents();
+          populateSubjectGradeOptions();
+          renderSubjects();
+        } catch (err) {
+          console.error(err);
+          showToast('Gagal memuat data: ' + (err.message || 'Cek koneksi'));
+        }
+      }
+
+      function renderStats() {
+        statStudents.textContent = allStudents.length;
+        const activeQ = allSubjects
+          .filter(s => Number(s.active_levels) > 0)
+          .reduce((sum, s) => sum + Number(s.total_questions || 0), 0);
+        statQuestions.textContent = activeQ;
+        statApkVersion.textContent = 'v' + (appConfig?.latest_version_name || '1.0.0');
+      }
+
+      function renderConfigSection() {
+        if (!appConfig) return;
+        configUpdatedLabel.textContent = 'Update: ' + formatDateTime(appConfig.updated_at);
+        toggleMaintenance.checked = Boolean(appConfig.maintenance_mode);
+        maintMessageInput.value = appConfig.maintenance_message || '';
+        maintMessageWrap.classList.toggle('hidden', !appConfig.maintenance_mode);
+
+        toggleForceUpdate.checked = Boolean(appConfig.force_update);
+        forceUpdateHint.textContent = `Blokir APK lama di bawah Build ${appConfig.min_supported_version_code || 1}`;
+
+        apkVersionRowTitle.textContent = `Link APK: v${appConfig.latest_version_name || '1.0.0'} (Build ${appConfig.latest_version_code || 1})`;
+        apkUrlPreview.textContent = appConfig.apk_download_url && appConfig.apk_download_url.trim()
+          ? appConfig.apk_download_url.trim()
+          : 'Belum ada link unduhan APK';
+
+        toggleAnnouncement.checked = Boolean(appConfig.announcement_active);
+        announcementInput.value = appConfig.announcement_text || '';
+        announceVerLabel.textContent = `Versi pop-up: #${appConfig.announcement_version || 1}`;
+      }
+
+      // Config Toggles
+      toggleMaintenance.addEventListener('change', async () => {
+        const nextVal = toggleMaintenance.checked;
+        maintMessageWrap.classList.toggle('hidden', !nextVal);
+        const { data, error } = await sb
+          .from('app_config')
+          .update({ maintenance_mode: nextVal })
+          .eq('id', 1)
+          .select()
+          .single();
+
+        if (error) {
+          toggleMaintenance.checked = !nextVal;
+          showToast('Gagal mengubah Mode Maintenance.');
+          return;
+        }
+        appConfig = data;
+        renderConfigSection();
+        showToast(nextVal ? 'Mode Maintenance Global AKTIF.' : 'Mode Maintenance Global DIMATIKAN.');
+      });
+
+      saveMaintMsgBtn.addEventListener('click', async () => {
+        const msg = maintMessageInput.value.trim();
+        if (!msg) {
+          showToast('Pesan maintenance tidak boleh kosong.');
+          return;
+        }
+        saveMaintMsgBtn.disabled = true;
+        const { data, error } = await sb
+          .from('app_config')
+          .update({ maintenance_message: msg })
+          .eq('id', 1)
+          .select()
+          .single();
+        saveMaintMsgBtn.disabled = false;
+
+        if (error) {
+          showToast('Gagal menyimpan pesan maintenance.');
+          return;
+        }
+        appConfig = data;
+        renderConfigSection();
+        showToast('Pesan maintenance tersimpan.');
+      });
+
+      toggleForceUpdate.addEventListener('change', async () => {
+        const nextVal = toggleForceUpdate.checked;
+        const { data, error } = await sb
+          .from('app_config')
+          .update({ force_update: nextVal })
+          .eq('id', 1)
+          .select()
+          .single();
+
+        if (error) {
+          toggleForceUpdate.checked = !nextVal;
+          showToast('Gagal mengubah Wajib Update.');
+          return;
+        }
+        appConfig = data;
+        renderConfigSection();
+        showToast(nextVal ? 'Wajib Update (Force Update) AKTIF.' : 'Wajib Update DIMATIKAN.');
+      });
+
+      // Version Modal
+      document.getElementById('openVersionModalBtn').addEventListener('click', () => {
+        if (!appConfig) return;
+        document.getElementById('verNameInput').value = appConfig.latest_version_name || '1.0.0';
+        document.getElementById('verCodeInput').value = appConfig.latest_version_code || 1;
+        document.getElementById('minVerCodeInput').value = appConfig.min_supported_version_code || 1;
+        document.getElementById('apkSizeInput').value = appConfig.apk_file_size || '-';
+        document.getElementById('apkUrlInput').value = appConfig.apk_download_url || '';
+        document.getElementById('releaseNotesInput').value = appConfig.release_notes || '';
+        document.getElementById('modalMaintMsgInput').value = appConfig.maintenance_message || '';
+        openModal('versionModal');
+      });
+
+      document.getElementById('versionForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const saveBtn = document.getElementById('saveVersionBtn');
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Menyimpan...';
+
+        const payload = {
+          latest_version_name: document.getElementById('verNameInput').value.trim(),
+          latest_version_code: parseInt(document.getElementById('verCodeInput').value, 10) || 1,
+          min_supported_version_code: parseInt(document.getElementById('minVerCodeInput').value, 10) || 1,
+          apk_file_size: document.getElementById('apkSizeInput').value.trim() || '-',
+          apk_download_url: document.getElementById('apkUrlInput').value.trim(),
+          release_notes: document.getElementById('releaseNotesInput').value.trim(),
+          maintenance_message: document.getElementById('modalMaintMsgInput').value.trim() || appConfig.maintenance_message
+        };
+
+        const { data, error } = await sb
+          .from('app_config')
+          .update(payload)
+          .eq('id', 1)
+          .select()
+          .single();
+
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Simpan Perubahan';
+
+        if (error) {
+          showToast('Gagal menyimpan versi: ' + error.message);
+          return;
+        }
+        appConfig = data;
+        renderStats();
+        renderConfigSection();
+        closeModal('versionModal');
+        showToast('Versi & link APK berhasil diperbarui.');
+      });
+
+      // Announcement Controls
+      toggleAnnouncement.addEventListener('change', async () => {
+        const nextVal = toggleAnnouncement.checked;
+        const { data, error } = await sb
+          .from('app_config')
+          .update({ announcement_active: nextVal })
+          .eq('id', 1)
+          .select()
+          .single();
+
+        if (error) {
+          toggleAnnouncement.checked = !nextVal;
+          showToast('Gagal mengubah status pengumuman.');
+          return;
+        }
+        appConfig = data;
+        renderConfigSection();
+        showToast(nextVal ? 'Pengumuman ditampilkan.' : 'Pengumuman disembunyikan.');
+      });
+
+      publishAnnounceBtn.addEventListener('click', async () => {
+        const text = announcementInput.value.trim();
+        if (!text) {
+          showToast('Isi pengumuman terlebih dahulu.');
+          return;
+        }
+        publishAnnounceBtn.disabled = true;
+        publishAnnounceBtn.textContent = 'Menerbitkan...';
+
+        const nextVer = (appConfig?.announcement_version || 1) + 1;
+        const { data, error } = await sb
+          .from('app_config')
+          .update({
+            announcement_active: true,
+            announcement_text: text,
+            announcement_version: nextVer
+          })
+          .eq('id', 1)
+          .select()
+          .single();
+
+        publishAnnounceBtn.disabled = false;
+        publishAnnounceBtn.textContent = 'Terbitkan';
+
+        if (error) {
+          showToast('Gagal menerbitkan pengumuman.');
+          return;
+        }
+        appConfig = data;
+        renderConfigSection();
+        showToast(`Pengumuman #${nextVer} diterbitkan ke Web & APK.`);
+      });
+
+      // Students Rendering & Actions
+      studentSearchInput.addEventListener('input', renderStudents);
+      studentGradeFilter.addEventListener('change', renderStudents);
+
+      function renderStudents() {
+        const q = studentSearchInput.value.trim().toLowerCase();
+        const gradeFilter = studentGradeFilter.value;
+
+        const filtered = allStudents.filter(s => {
+          const matchGrade = gradeFilter === 'ALL' || String(s.grade_id) === gradeFilter;
+          if (!matchGrade) return false;
+          if (!q) return true;
+          return (
+            String(s.nickname || '').toLowerCase().includes(q) ||
+            String(s.student_code || '').toLowerCase().includes(q)
+          );
+        });
+
+        studentCountLabel.textContent = `${filtered.length} / ${allStudents.length} perangkat`;
+
+        if (filtered.length === 0) {
+          studentList.innerHTML = `<div class="empty-state">${
+            allStudents.length === 0
+              ? 'Belum ada perangkat siswa terdaftar. Data akan muncul otomatis saat APK v2 mulai dipakai.'
+              : 'Tidak ada siswa yang cocok dengan pencarian.'
+          }</div>`;
+          return;
+        }
+
+        studentList.innerHTML = filtered.map(s => {
+          const isBlocked = Boolean(s.is_blocked);
+          return `
+            <div class="student-row ${isBlocked ? 'blocked' : ''}">
+              <div class="student-top">
+                <div>
+                  <div class="student-name">
+                    ${escapeHtml(s.nickname)} (${escapeHtml(s.student_code)}) • Kelas ${Number(s.grade_id)}
+                    ${isBlocked ? '<span class="badge badge-coral" style="margin-left:6px;">Diblokir</span>' : ''}
+                  </div>
+                  <div class="student-meta">
+                    <span>★ ${Number(s.total_stars || 0)} Bintang</span>
+                    <span>APK v${escapeHtml(s.app_version_name || '-')}</span>
+                    <span>Aktif: ${formatDateTime(s.last_active_at)}</span>
+                  </div>
+                </div>
+                <div class="student-coin">${Number(s.coin_balance || 0)} Koin</div>
+              </div>
+              <div class="student-actions">
+                <button type="button" class="btn btn-outline-slate btn-sm" data-block-id="${escapeHtml(s.device_id)}">
+                  ${isBlocked ? 'Buka Blokir' : 'Blokir'}
+                </button>
+                <button type="button" class="btn btn-slate btn-sm" data-coin-id="${escapeHtml(s.device_id)}">Potong Koin</button>
+                <button type="button" class="btn btn-coral btn-sm" data-reset-id="${escapeHtml(s.device_id)}">Reset Level</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        studentList.querySelectorAll('[data-coin-id]').forEach(btn => {
+          btn.addEventListener('click', () => openCoinModal(btn.getAttribute('data-coin-id')));
+        });
+        studentList.querySelectorAll('[data-reset-id]').forEach(btn => {
+          btn.addEventListener('click', () => openResetLevelModal(btn.getAttribute('data-reset-id')));
+        });
+        studentList.querySelectorAll('[data-block-id]').forEach(btn => {
+          btn.addEventListener('click', () => toggleBlockStudent(btn.getAttribute('data-block-id')));
+        });
+      }
+
+      // Coin Modal Logic
+      function setCoinMode(mode) {
+        activeCoinMode = mode;
+        document.querySelectorAll('[data-coin-mode]').forEach(p => {
+          p.classList.toggle('active', p.getAttribute('data-coin-mode') === mode);
+        });
+        const amtGroup = document.getElementById('coinAmountGroup');
+        const amtLabel = document.getElementById('coinAmountLabel');
+        const amtInput = document.getElementById('coinAmountInput');
+        const noteInput = document.getElementById('coinNoteInput');
+
+        if (mode === 'DEDUCT_REWARD') {
+          amtGroup.classList.remove('hidden');
+          amtLabel.textContent = 'Jumlah Koin Dipotong (Penukaran Hadiah)';
+          amtInput.value = '';
+          amtInput.placeholder = 'Contoh: 50';
+          noteInput.placeholder = 'Contoh: Tukar pulpen / buku tulis';
+        } else if (mode === 'ADMIN_RESET_COIN') {
+          amtGroup.classList.add('hidden');
+          amtInput.value = '0';
+          noteInput.placeholder = 'Contoh: Reset koin setelah ambil hadiah';
+        } else {
+          amtGroup.classList.remove('hidden');
+          amtLabel.textContent = 'Saldo Koin Baru (Set Manual)';
+          amtInput.value = activeStudentForCoin ? String(activeStudentForCoin.coin_balance || 0) : '0';
+          noteInput.placeholder = 'Contoh: Penyesuaian saldo oleh Admin';
+        }
+      }
+
+      document.querySelectorAll('[data-coin-mode]').forEach(btn => {
+        btn.addEventListener('click', () => setCoinMode(btn.getAttribute('data-coin-mode')));
+      });
+
+      function openCoinModal(deviceId) {
+        const st = allStudents.find(x => x.device_id === deviceId);
+        if (!st) return;
+        activeStudentForCoin = st;
+        document.getElementById('coinModalTitle').textContent = `Kelola Koin — ${st.nickname}`;
+        document.getElementById('coinStudentSummary').innerHTML =
+          `<b>${escapeHtml(st.nickname)}</b> (${escapeHtml(st.student_code)}) • Kelas ${st.grade_id}<br>Saldo saat ini: <b>${st.coin_balance} Koin</b>`;
+        document.getElementById('coinNoteInput').value = '';
+        setCoinMode('DEDUCT_REWARD');
+        openModal('coinModal');
+      }
+
+      document.getElementById('coinForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!activeStudentForCoin) return;
+
+        const amountVal = parseInt(document.getElementById('coinAmountInput').value, 10) || 0;
+        const noteVal = document.getElementById('coinNoteInput').value.trim();
+
+        if (activeCoinMode === 'DEDUCT_REWARD' && amountVal <= 0) {
+          showToast('Masukkan jumlah koin yang dipotong lebih dari 0.');
+          return;
+        }
+
+        const btn = document.getElementById('saveCoinBtn');
+        btn.disabled = true;
+        btn.textContent = 'Memproses...';
+
+        const { error } = await sb.rpc('admin_adjust_student_coin', {
+          p_device_id: activeStudentForCoin.device_id,
+          p_action: activeCoinMode,
+          p_amount: amountVal,
+          p_note: noteVal || (activeCoinMode === 'DEDUCT_REWARD' ? 'Penukaran hadiah' : 'Aksi admin')
+        });
+
+        btn.disabled = false;
+        btn.textContent = 'Proses Koin';
+
+        if (error) {
+          showToast('Gagal memproses koin: ' + error.message);
+          return;
+        }
+        closeModal('coinModal');
+        showToast(`Saldo koin ${activeStudentForCoin.nickname} berhasil diperbarui.`);
+        await loadAllDashboardData();
+      });
+
+      // Reset Level Modal Logic
+      function openResetLevelModal(deviceId) {
+        const st = allStudents.find(x => x.device_id === deviceId);
+        if (!st) return;
+        activeStudentForReset = st;
+        document.getElementById('resetLevelSummary').innerHTML =
+          `Semua progres level &amp; bintang milik <b>${escapeHtml(st.nickname)} (${escapeHtml(st.student_code)})</b> akan diulang dari 0.<br>Saldo koin (${st.coin_balance} Koin) tetap utuh.`;
+        document.getElementById('resetLevelNoteInput').value = 'Reset level oleh Admin';
+        openModal('resetLevelModal');
+      }
+
+      document.getElementById('resetLevelForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!activeStudentForReset) return;
+
+        const btn = document.getElementById('confirmResetLevelBtn');
+        btn.disabled = true;
+        btn.textContent = 'Mereset...';
+
+        const { error } = await sb.rpc('admin_reset_student_level', {
+          p_device_id: activeStudentForReset.device_id,
+          p_note: document.getElementById('resetLevelNoteInput').value.trim() || 'Reset level oleh Admin'
+        });
+
+        btn.disabled = false;
+        btn.textContent = 'Ya, Reset Level';
+
+        if (error) {
+          showToast('Gagal mereset level: ' + error.message);
+          return;
+        }
+        closeModal('resetLevelModal');
+        showToast(`Level & bintang ${activeStudentForReset.nickname} direset.`);
+        await loadAllDashboardData();
+      });
+
+      // Block / Unblock Student
+      async function toggleBlockStudent(deviceId) {
+        const st = allStudents.find(x => x.device_id === deviceId);
+        if (!st) return;
+        const nextBlock = !Boolean(st.is_blocked);
+        const ok = confirm(
+          nextBlock
+            ? `Blokir perangkat ${st.nickname} (${st.student_code}) agar tidak bisa mengirim skor?`
+            : `Buka blokir perangkat ${st.nickname} (${st.student_code})?`
+        );
+        if (!ok) return;
+
+        const { error } = await sb
+          .from('students')
+          .update({
+            is_blocked: nextBlock,
+            block_reason: nextBlock ? 'Diblokir oleh Admin' : null
+          })
+          .eq('device_id', deviceId);
+
+        if (error) {
+          showToast('Gagal mengubah status blokir.');
+          return;
+        }
+        showToast(nextBlock ? `${st.nickname} diblokir.` : `Blokir ${st.nickname} dibuka.`);
+        await loadAllDashboardData();
+      }
+
+      // Global Reset Modal
+      document.getElementById('openGlobalResetBtn').addEventListener('click', () => {
+        document.getElementById('globalResetConfirm').value = '';
+        document.getElementById('globalResetNote').value = '';
+        openModal('globalResetModal');
+      });
+
+      document.getElementById('globalResetForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const confirmText = document.getElementById('globalResetConfirm').value.trim().toUpperCase();
+        if (confirmText !== 'RESET') {
+          showToast('Ketik kata RESET dengan benar untuk konfirmasi.');
+          return;
+        }
+        const mode = document.getElementById('globalResetMode').value;
+        const note = document.getElementById('globalResetNote').value.trim() || 'Reset massal oleh Admin';
+
+        const btn = document.getElementById('confirmGlobalResetBtn');
+        btn.disabled = true;
+        btn.textContent = 'Memproses...';
+
+        const { data, error } = await sb.rpc('admin_global_reset', {
+          p_mode: mode,
+          p_note: note
+        });
+
+        btn.disabled = false;
+        btn.textContent = 'Jalankan Reset Massal';
+
+        if (error) {
+          showToast('Reset massal gagal: ' + error.message);
+          return;
+        }
+        closeModal('globalResetModal');
+        showToast(`Reset massal (${mode}) selesai untuk ${data?.affected_students ?? 0} perangkat.`);
+        await loadAllDashboardData();
+      });
+
+      // Logs Modal
+      document.getElementById('openLogsBtn').addEventListener('click', async () => {
+        const container = document.getElementById('logsContainer');
+        container.innerHTML = '<div class="empty-state">Memuat riwayat log...</div>';
+        openModal('logsModal');
+
+        const { data, error } = await sb
+          .from('coin_logs')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(40);
+
+        if (error) {
+          container.innerHTML = '<div class="empty-state">Gagal memuat riwayat log.</div>';
+          return;
+        }
+        if (!data || data.length === 0) {
+          container.innerHTML = '<div class="empty-state">Belum ada riwayat pemotongan koin atau reset.</div>';
+          return;
+        }
+
+        const labelMap = {
+          DEDUCT_REWARD: 'Potong Hadiah',
+          ADMIN_RESET_COIN: 'Reset Koin',
+          ADMIN_EDIT_COIN: 'Edit Koin',
+          ADMIN_RESET_LEVEL: 'Reset Level',
+          GLOBAL_RESET_COIN: 'Reset Massal Koin',
+          GLOBAL_RESET_LEVEL: 'Reset Massal Level',
+          GLOBAL_RESET_ALL: 'Reset Massal Total'
+        };
+
+        container.innerHTML = data.map(row => {
+          const actionLabel = labelMap[row.action_type] || row.action_type;
+          const deltaText = row.coin_delta !== 0
+            ? ` (${row.coin_delta > 0 ? '+' : ''}${row.coin_delta} | ${row.balance_before} → ${row.balance_after})`
+            : '';
+          return `
+            <div class="log-item">
+              <div class="log-top">
+                <span>${escapeHtml(row.student_nickname)} (${escapeHtml(row.student_code)})</span>
+                <span style="color:var(--teal-accent);">${escapeHtml(actionLabel)}</span>
+              </div>
+              <div class="log-sub">
+                ${escapeHtml(row.note || '-')}${escapeHtml(deltaText)}<br>
+                ${formatDateTime(row.created_at)}
+              </div>
+            </div>
+          `;
+        }).join('');
+      });
+
+      // Subject Audit & Toggle
+      function populateSubjectGradeOptions() {
+        const grades = [...new Set(allSubjects.map(s => Number(s.grade_id)))].sort((a, b) => b - a);
+        if (grades.length === 0) grades.push(6);
+        const current = subjectGradeFilter.value;
+        subjectGradeFilter.innerHTML = grades.map(g => `<option value="${g}">Kelas ${g}</option>`).join('');
+        if (grades.map(String).includes(current)) {
+          subjectGradeFilter.value = current;
+        }
+      }
+
+      subjectGradeFilter.addEventListener('change', renderSubjects);
+
+      function renderSubjects() {
+        const g = Number(subjectGradeFilter.value || 6);
+        const list = allSubjects.filter(s => Number(s.grade_id) === g);
+
+        if (list.length === 0) {
+          subjectList.innerHTML = '<div class="empty-state">Belum ada mata pelajaran untuk kelas ini.</div>';
+          return;
+        }
+
+        subjectList.innerHTML = list.map(s => {
+          const activeLv = Number(s.active_levels || 0);
+          const totalLv = Number(s.total_levels || 0);
+          const totalQ = Number(s.total_questions || 0);
+          const incomplete = Number(s.incomplete_active_levels || 0);
+          const isOpen = activeLv > 0;
+
+          let badgeHtml = '<span class="badge badge-amber">Pemeliharaan</span>';
+          if (isOpen && incomplete === 0) {
+            badgeHtml = '<span class="badge badge-teal">5/5 OK</span>';
+          } else if (isOpen && incomplete > 0) {
+            badgeHtml = `<span class="badge badge-amber">${incomplete} Lvl ≠ 5</span>`;
+          }
+
+          return `
+            <div class="subject-row">
+              <div class="subject-left">
+                <div class="subject-title">${escapeHtml(s.name)}</div>
+                <div class="subject-meta">
+                  ${isOpen ? `${activeLv} Lvl Aktif / ${totalQ} Soal` : `${totalLv} Lvl Tersimpan / ${totalQ} Soal • ${escapeHtml(s.short_desc || 'Maintenance')}`}
+                </div>
+              </div>
+              <div class="subject-right">
+                ${badgeHtml}
+                <label class="switch">
+                  <input type="checkbox" data-subject-toggle="${escapeHtml(s.subject_id)}" data-total-levels="${totalLv}" ${isOpen ? 'checked' : ''} />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        subjectList.querySelectorAll('[data-subject-toggle]').forEach(chk => {
+          chk.addEventListener('change', async () => {
+            const subId = chk.getAttribute('data-subject-toggle');
+            const totalLv = Number(chk.getAttribute('data-total-levels') || 0);
+            const nextEnable = chk.checked;
+
+            if (nextEnable && totalLv === 0) {
+              chk.checked = false;
+              showToast('Mapel ini belum memiliki level/soal di database.');
+              return;
+            }
+
+            chk.disabled = true;
+            const { error } = await sb.rpc('admin_toggle_subject', {
+              p_subject_id: subId,
+              p_enable: nextEnable,
+              p_short_desc: nextEnable ? null : 'Sedang pembaruan soal (Maintenance)'
+            });
+            chk.disabled = false;
+
+            if (error) {
+              chk.checked = !nextEnable;
+              showToast('Gagal mengubah status mapel: ' + error.message);
+              return;
+            }
+            showToast(nextEnable ? 'Mapel dibuka dan aktif.' : 'Mapel dikunci ke mode Pemeliharaan.');
+            await loadAllDashboardData();
+          });
+        });
+      }
+
+      // Initialize Session
+      sb.auth.getSession().then(({ data }) => {
+        verifyAndShowDashboard(data.session);
+      });
+    })();
+  </script>
+</body>
+</html>

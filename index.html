@@ -874,7 +874,7 @@
 <body>
   <!-- Fixed Static Background Illustration -->
   <div class="bg-scene" aria-hidden="true">
-    <img id="bgSceneImg" src="bg-sd.jpg" alt="" />
+    <img id="bgSceneImg" src="bg-sd.JPG" alt="" />
   </div>
   <div class="bg-soft-veil" aria-hidden="true"></div>
 
@@ -883,7 +883,7 @@
     <header class="top-bar">
       <div class="brand-group">
         <div class="brand-avatar">
-          <img id="brandLogoImg" src="mascot-sd.png" alt="Maskot Pinterin SD" />
+          <img id="brandLogoImg" src="mascot-sd.PNG" alt="Maskot Pinterin SD" />
         </div>
         <div class="brand-text">
           <h1>Pinterin SD</h1>
@@ -908,7 +908,7 @@
     <section class="hero-card">
       <div class="hero-top">
         <div class="mascot-stage">
-          <img id="heroMascotImg" src="mascot-sd.png" alt="Anak SD Pinterin" />
+          <img id="heroMascotImg" src="mascot-sd.PNG" alt="Anak SD Pinterin" />
         </div>
 
         <div class="version-chip">
@@ -1051,9 +1051,9 @@
         '</svg>'
       );
 
-      attachImgFallback(document.getElementById('bgSceneImg'), ['bg-sd.png', 'bg-sd.webp'], true);
-      attachImgFallback(document.getElementById('heroMascotImg'), ['mascot-sd.jpg', 'mascot-sd.webp', fallbackMascotSvg], false);
-      attachImgFallback(document.getElementById('brandLogoImg'), ['mascot-sd.jpg', 'mascot-sd.webp', fallbackMascotSvg], false);
+      attachImgFallback(document.getElementById('bgSceneImg'), ['bg-sd.jpg', 'bg-sd.png', 'bg-sd.PNG', 'bg-sd.jpeg', 'bg-sd.webp'], true);
+      attachImgFallback(document.getElementById('heroMascotImg'), ['mascot-sd.png', 'mascot-sd.jpg', 'mascot-sd.JPG', 'mascot-sd.webp', fallbackMascotSvg], false);
+      attachImgFallback(document.getElementById('brandLogoImg'), ['mascot-sd.png', 'mascot-sd.jpg', 'mascot-sd.JPG', 'mascot-sd.webp', fallbackMascotSvg], false);
 
       // UI refs
       const elMaintBanner = document.getElementById('maintenanceBanner');
